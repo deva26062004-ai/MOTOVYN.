@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTOVYN – Car Care & Accessories</title>
+
+  <style>
+    :root {
+      --bg: #050814;
+      --bg2: #090f1f;
+      --card: #111827;
+      --border: #1f2937;
+      --primary: #ff7a1a;
+      --accent: #00e0b8;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827, #020617 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9, 12, 25, 0.97);
+      border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+      padding: 10px 16px;
+    }
+
+    .nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff7a1a, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #111827;
+    }
+
+    .logo-text-main {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 16px;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    section {
+      padding: 32px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      background: var(--primary);
+      color: #111827;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(156, 163, 175, 0.7);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-text {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      max-width: 380px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    .hero-card-title {
+      font-size: 16px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .hero-card-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(75, 85, 99, 0.8);
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-list {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-left: 16px;
+    }
+
+    .hero-price {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-price span {
+      font-weight: 400;
+      font-size: 12px;
+      text-decoration: line-through;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    /* Products */
+    .product-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .product-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      font-size: 20px;
+      background: #020617;
+    }
+
+    .product-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-text {
+      color: var(--muted);
+      margin-bottom: 8px;
+      min-height: 32px;
+    }
+
+    .product-price {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .small-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      background: var(--accent);
+      color: #020617;
+      font-weight: 600;
+    }
+
+    /* About & Contact */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card ul {
+      margin-top: 6px;
+      padding-left: 18px;
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    .contact-line {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(55, 65, 81, 0.7);
+      padding: 14px 16px 20px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-links {
+        display: none; /* keep it simple on mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-badge">MV</div>
+        <div>
+          <div class="logo-text-main">MOTOVYN</div>
+          <div class="logo-text-sub">Car Care & Accessories</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-tag">Car Cleaning Essentials</div>
+        <h1 class="hero-title">
+          Keep your car <span>MOTOVYN clean</span> every day.
+        </h1>
+        <p class="hero-text">
+          Microfiber cloths, wipers, washer liquids and more – simple kits for car owners, drivers and garages.
+        </p>
+        <div class="hero-actions">
+          <!-- CHANGE YOURNUMBER BELOW -->
+          <a class="btn" href="https://wa.me/YOURNUMBER?text=Hi%20MOTOVYN,%20I%20want%20to%20buy%20your%20car%20care%20products">Order on WhatsApp</a>
+          <a class="btn btn-outline" href="#products">View products</a>
+        </div>
+        <div class="hero-note">
+          No online payment gateway – just WhatsApp, confirm order, pay via UPI / cash on delivery (as per your policy).
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title">Starter Car Care Kit – MOTOVYN Basic</div>
+        <div class="hero-card-badge">Bundle: Best for first-time buyers</div>
+        <ul class="hero-list">
+          <li>1× Microfiber cloth</li>
+          <li>1× Windshield washer liquid</li>
+          <li>1× Car shampoo (small)</li>
+          <li>Basic usage instructions</li>
+        </ul>
+        <div class="hero-price">
+          ₹499 <span>₹599</span>
+        </div>
+        <!-- CHANGE YOURNUMBER BELOW -->
+        <a class="btn" href="https://wa.me/YOURNUMBER?text=I%20want%20the%20MOTOVYN%20Basic%20Starter%20Kit">Get this kit on WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <h2 class="section-title">MOTOVYN Products</h2>
+      <p class="section-subtitle">
+        You can start with these basic products. Customers can order single items or we can make a combo kit for them.
+      </p>
+
+      <div class="product-grid">
+        <!-- Microfiber -->
+        <div class="product-card">
+          <div class="product-icon">🧽</div>
+          <div class="product-title">Microfiber Cloth (High GSM)</div>
+          <div class="product-text">
+            Soft, scratch-free cloth for washing, drying and polishing without swirl marks.
+          </div>
+          <div class="product-price">From ₹149 per piece</div>
+          <!-- CHANGE YOURNUMBER BELOW -->
+          <a class="small-btn" href="https://wa.me/YOURNUMBER?text=I%20want%20MOTOVYN%20Microfiber%20Cloth">Order Microfiber</a>
+        </div>
+
+        <!-- Car Wiper -->
+        <div class="product-card">
+          <div class="product-icon">🚗</div>
+          <div class="product-title">Car Wiper Blade</div>
+          <div class="product-text">
+            Smooth, noiseless wiping for clear visibility during rain and night driving.
+          </div>
+          <div class="product-price">From ₹299 (size based)</div>
+          <a class="small-btn" href="https://wa.me/YOURNUMBER?text=I%20want%20MOTOVYN%20Car%20Wiper%20Blade">Order Wiper</a>
+        </div>
+
+        <!-- Washer Liquid -->
+        <div class="product-card">
+          <div class="product-icon">💧</div>
+          <div class="product-title">Windshield Washer Liquid</div>
+          <div class="product-text">
+            Concentrated liquid for clear, streak-free glass and bug removal.
+          </div>
+          <div class="product-price">From ₹199 per bottle</div>
+          <a class="small-btn" href="https://wa.me/YOURNUMBER?text=I%20want%20MOTOVYN%20Washer%20Liquid">Order Washer Liquid</a>
+        </div>
+
+        <!-- Car Shampoo -->
+        <div class="product-card">
+          <div class="product-icon">🧴</div>
+          <div class="product-title">Car Shampoo</div>
+          <div class="product-text">
+            Foamy, paint-safe shampoo that removes dirt without damaging the clear coat.
+          </div>
+          <div class="product-price">From ₹249 per bottle</div>
+          <a class="small-btn" href="https://wa.me/YOURNUMBER?text=I%20want%20MOTOVYN%20Car%20Shampoo">Order Shampoo</a>
+        </div>
+
+        <!-- Tire Shine -->
+        <div class="product-card">
+          <div class="product-icon">🛞</div>
+          <div class="product-title">Tire Shine</div>
+          <div class="product-text">
+            Gives tires a deep black, fresh look without being too oily or sticky.
+          </div>
+          <div class="product-price">From ₹299 per bottle</div>
+          <a class="small-btn" href="https://wa.me/YOURNUMBER?text=I%20want%20MOTOVYN%20Tire%20Shine">Order Tire Shine</a>
+        </div>
+
+        <!-- Custom Kit -->
+        <div class="product-card">
+          <div class="product-icon">📦</div>
+          <div class="product-title">Custom MOTOVYN Kit</div>
+          <div class="product-text">
+            Tell us your car model and budget – we build a combo kit specially for you.
+          </div>
+          <div class="product-price">Budget as per customer</div>
+          <a class="small-btn" href="https://wa.me/YOURNUMBER?text=I%20want%20a%20custom%20MOTOVYN%20car%20care%20kit">Build my kit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & CONTACT -->
+    <section id="about">
+      <h2 class="section-title">About MOTOVYN</h2>
+      <p class="section-subtitle">
+        A simple car care brand started by an automobile enthusiast, focused on practical, affordable products.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Who we are</h3>
+          <p>
+            MOTOVYN is built by people who actually love cars and understand Indian road conditions – dust, rain, heat and bad water.
+          </p>
+          <ul>
+            <li>Products tested on daily-use cars</li>
+            <li>Easy instructions for drivers and car owners</li>
+            <li>Honest value – no fake “premium” marking</li>
+            <li>Support on WhatsApp for usage doubts</li>
+          </ul>
+        </div>
+
+        <div class="card" id="contact">
+          <h3>Contact & Orders</h3>
+          <p class="contact-line">
+            For orders, bulk purchase or reselling MOTOVYN products in your area, reach us:
+          </p>
+          <p class="contact-line">
+            📍 Location: Your City, India
+          </p>
+          <p class="contact-line">
+            📞 WhatsApp: <strong>+91 YOURNUMBER</strong>
+          </p>
+          <p class="contact-line">
+            💬 Click below to start a chat:
+          </p>
+          <!-- CHANGE YOURNUMBER BELOW -->
+          <a class="btn" href="https://wa.me/YOURNUMBER?text=Hi%20MOTOVYN,%20I%20am%20interested%20in%20your%20car%20care%20products">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 MOTOVYN. All rights reserved. Car care for everyday drivers.
+  </footer>
+</body>
+</html>
